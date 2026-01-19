@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -26,8 +27,9 @@
             padding: 2rem 1.5rem;
             display: flex;
             flex-direction: column;
+            overflow-y: auto;
         }
-        
+
         .logo {
             font-size: 1.5rem;
             font-weight: 900;
@@ -38,11 +40,12 @@
             gap: 0.5rem;
             letter-spacing: -0.5px;
         }
-        
+
         .nav-item {
             padding: 0.8rem 1rem;
             margin-bottom: 0.5rem;
-            border-radius: 4px; /* More square like login inputs */
+            border-radius: 4px;
+            /* More square like login inputs */
             color: var(--text-gray);
             text-decoration: none;
             font-weight: 500;
@@ -52,12 +55,14 @@
             gap: 0.8rem;
             border: 1px solid transparent;
         }
-        
-        .nav-item.active, .nav-item:hover {
+
+        .nav-item.active,
+        .nav-item:hover {
             background: white;
             color: var(--text-black);
             border-color: var(--border-color);
-            box-shadow: 2px 2px 0 var(--border-color); /* Retro shadow style matching implied design */
+            box-shadow: 2px 2px 0 var(--border-color);
+            /* Retro shadow style matching implied design */
         }
 
         .user-profile {
@@ -86,24 +91,26 @@
             justify-content: space-between;
             align-items: center;
         }
-        
+
         .search-area {
             display: flex;
             gap: 1rem;
             flex: 1;
-            max-width: 600px;
+            max-width: 800px;
+            align-items: center;
         }
-        
+
         .search-input {
             width: 100%;
             padding: 0.8rem 1.2rem;
             border: 1px solid var(--border-color);
-            border-radius: 0; /* Square borders */
+            border-radius: 0;
+            /* Square borders */
             font-family: inherit;
             outline: none;
             background: white;
         }
-        
+
         .search-input:focus {
             outline: 2px solid var(--primary-orange);
         }
@@ -114,7 +121,7 @@
             overflow-y: auto;
             padding: 2rem;
         }
-        
+
         .section-title {
             font-size: 1.2rem;
             font-weight: 700;
@@ -128,14 +135,15 @@
             border-radius: 0;
             padding: 1.5rem;
             margin-bottom: 1rem;
-            box-shadow: 4px 4px 0 rgba(0,0,0,0.1); /* Consistent brutalist/retro shadow */
+            box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.1);
+            /* Consistent brutalist/retro shadow */
             transition: transform 0.2s, box-shadow 0.2s;
             cursor: pointer;
         }
-        
+
         .email-card:hover {
             transform: translate(-2px, -2px);
-            box-shadow: 6px 6px 0 rgba(0,0,0,0.15);
+            box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.15);
             border-color: var(--border-color);
         }
 
@@ -144,24 +152,24 @@
             justify-content: space-between;
             margin-bottom: 0.5rem;
         }
-        
+
         .sender-name {
             font-weight: 700;
             color: var(--text-black);
         }
-        
+
         .email-date {
             font-size: 0.85rem;
             color: var(--text-gray);
         }
-        
+
         .email-subject {
             font-weight: 600;
             color: var(--text-black);
             margin-bottom: 0.5rem;
             font-size: 1.05rem;
         }
-        
+
         .email-preview {
             color: var(--text-gray);
             font-size: 0.95rem;
@@ -177,7 +185,7 @@
             display: flex;
             gap: 0.5rem;
         }
-        
+
         .tag {
             padding: 0.25rem 0.75rem;
             border: 1px solid var(--border-color);
@@ -187,18 +195,39 @@
             background: white;
             color: var(--text-black);
         }
-        
-        .tag-priority-high { background: #ffebee; color: #c62828; border-color: #ef9a9a; }
-        .tag-priority-medium { background: #fff3e0; color: #ef6c00; border-color: #ffcc80; }
-        .tag-priority-low { background: #f5f5f5; color: #616161; border-color: #e0e0e0; }
-        
-        .tag-category { background: #e8eaf6; color: #283593; border-color: #c5cae9; }
-        
+
+        .tag-priority-high {
+            background: #ffebee;
+            color: #c62828;
+            border-color: #ef9a9a;
+        }
+
+        .tag-priority-medium {
+            background: #fff3e0;
+            color: #ef6c00;
+            border-color: #ffcc80;
+        }
+
+        .tag-priority-low {
+            background: #f5f5f5;
+            color: #616161;
+            border-color: #e0e0e0;
+        }
+
+        .tag-category {
+            background: #e8eaf6;
+            color: #283593;
+            border-color: #c5cae9;
+        }
+
         /* Modal for Email Detail */
         .modal-overlay {
             position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0,0,0,0.5);
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
             display: none;
             justify-content: center;
             align-items: center;
@@ -206,12 +235,12 @@
             opacity: 0;
             transition: opacity 0.3s;
         }
-        
+
         .modal-overlay.active {
             display: flex;
             opacity: 1;
         }
-        
+
         .modal-content {
             background: white;
             width: 90%;
@@ -224,9 +253,9 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            box-shadow: 10px 10px 0 rgba(0,0,0,0.2);
+            box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.2);
         }
-        
+
         .close-btn {
             position: absolute;
             top: 1.5rem;
@@ -236,17 +265,17 @@
             color: var(--text-black);
             line-height: 1;
         }
-        
+
         .close-btn:hover {
             color: var(--primary-orange);
         }
-        
+
         .detail-scroll {
             overflow-y: auto;
             flex: 1;
             padding-right: 1rem;
         }
-        
+
         .ai-summary-box {
             background: var(--bg-gray);
             border: 1px solid var(--border-color);
@@ -254,7 +283,7 @@
             padding: 1.5rem;
             margin-bottom: 2rem;
         }
-        
+
         .ai-label {
             font-size: 0.75rem;
             text-transform: uppercase;
@@ -267,8 +296,30 @@
             gap: 0.3rem;
         }
 
+
+        .todo-box {
+            background: #fff;
+            border: 1px dashed var(--border-color);
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .todo-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-black);
+        }
+
+        .todo-checkbox {
+            margin-top: 0.2rem;
+            accent-color: var(--primary-orange);
+        }
     </style>
 </head>
+
 <body>
     <div class="dashboard-container">
         <!-- Sidebar -->
@@ -276,28 +327,51 @@
             <div class="logo">
                 BRIEF MAIL
             </div>
-            
+
             <nav class="nav-links">
                 <a href="#" class="nav-item active">
-                    Inbox
+                    받은 편지함
                 </a>
                 <a href="#" class="nav-item">
-                    Sent
+                    보낸 편지함
                 </a>
                 <a href="#" class="nav-item">
-                    Drafts
+                    임시 보관함
                 </a>
                 <a href="#" class="nav-item">
-                    Trash
+                    휴지통
+                </a>
+
+                <div
+                    style="margin-top: 1.5rem; margin-bottom: 0.5rem; font-size: 0.8rem; font-weight: 700; color: var(--text-gray); text-transform: uppercase;">
+                    우선순위 (Priority)
+                </div>
+                <a href="#" class="nav-item">
+                    <span
+                        style="width:10px; height:10px; background:#ef9a9a; border-radius:50%; display:inline-block;"></span>
+                    High
+                </a>
+                <a href="#" class="nav-item">
+                    <span
+                        style="width:10px; height:10px; background:#ffcc80; border-radius:50%; display:inline-block;"></span>
+                    Medium
+                </a>
+                <a href="#" class="nav-item">
+                    <span
+                        style="width:10px; height:10px; background:#e0e0e0; border-radius:50%; display:inline-block;"></span>
+                    Low
                 </a>
             </nav>
-            
+
             <div class="user-profile">
-                <div style="width:32px; height:32px; background:var(--text-black); border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-weight:bold;">
+                <div
+                    style="width:32px; height:32px; background:var(--text-black); border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-weight:bold;">
                     {{ session['email_id'][0].upper() }}
                 </div>
                 <div style="flex:1; overflow:hidden;">
-                    <div style="font-size:0.9rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ session['email_id'] }}</div>
+                    <div
+                        style="font-size:0.9rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                        {{ session['email_id'] }}</div>
                     <div style="font-size:0.75rem; color:var(--text-gray);">{{ session['server'] }}</div>
                 </div>
             </div>
@@ -308,48 +382,62 @@
             <!-- Top Bar -->
             <div class="top-bar">
                 <form class="search-area" method="GET" action="{{ url_for('dashboard') }}">
-                    <input type="text" name="search" class="search-input" placeholder="Search emails (keyword, date)..." value="{{ request.args.get('search', '') }}">
-                    <button type="submit" style="background:var(--primary-orange); color:var(--text-black); border:1px solid var(--border-color); padding:0 1.5rem; border-radius:0; cursor:pointer; font-weight:bold;">Search</button>
+                    <div style="display:flex; flex-direction:column; gap:0.5rem; width:100%;">
+                        <div style="display:flex; gap:0.5rem; width:100%;">
+                            <input type="text" name="search" class="search-input" placeholder="키워드 검색..."
+                                value="{{ request.args.get('search', '') }}">
+                            <button type="submit"
+                                style="background:var(--primary-orange); color:var(--text-black); border:1px solid var(--border-color); padding:0 1.5rem; border-radius:0; cursor:pointer; font-weight:bold; white-space:nowrap;">검색</button>
+                        </div>
+                        <div style="display:flex; gap:0.5rem; align-items:center;">
+                            <input type="date" name="start_date" class="search-input" style="padding:0.4rem;"
+                                value="{{ request.args.get('start_date', '') }}">
+                            <span style="font-weight:bold;">~</span>
+                            <input type="date" name="end_date" class="search-input" style="padding:0.4rem;"
+                                value="{{ request.args.get('end_date', '') }}">
+                        </div>
+                    </div>
                 </form>
-                <a href="{{ url_for('login_page') }}" class="logout-btn">Logout</a>
+                <a href="{{ url_for('login_page') }}" class="logout-btn">로그아웃</a>
             </div>
 
             <!-- Email List -->
             <div class="email-list-container">
                 <h2 class="section-title">
                     {% if request.args.get('search') %}
-                        Search Results for "{{ request.args.get('search') }}"
+                    "{{ request.args.get('search') }}" 검색 결과
                     {% else %}
-                        Recent Emails
+                    최근 이메일
                     {% endif %}
                 </h2>
 
                 {% if emails %}
-                    {% for email in emails %}
-                    <div class="email-card" onclick="openEmailDetail('{{ email.id }}')">
-                        <div class="email-header">
-                            <span class="sender-name">{{ email.sender }}</span>
-                            <span class="email-date">{{ email.date }}</span>
-                        </div>
-                        <div class="email-subject">{{ email.subject }}</div>
-                        <div class="email-preview">{{ email.body }}</div>
-                        
-                        <div class="tags" id="tags-{{ email.id }}">
-                            <!-- Tags will be populated after analysis -->
-                            <span class="tag tag-priority-low" style="background-color: #e2e8f0; color: #64748b;">Analyzing...</span>
-                        </div>
-                        
-                        <!-- Hidden full content for modal -->
-                        <div id="full-content-{{ email.id }}" style="display:none;">
-                            {{ email.full_body }}
-                        </div>
-                        <input type="hidden" id="raw-body-{{ email.id }}" value="{{ email.full_body }}">
+                {% for email in emails %}
+                <div class="email-card" onclick="openEmailDetail('{{ email.id }}')">
+                    <div class="email-header">
+                        <span class="sender-name">{{ email.sender }}</span>
+                        <span class="email-date">{{ email.date }}</span>
                     </div>
-                    {% endfor %}
+                    <div class="email-subject">{{ email.subject }}</div>
+                    <div class="email-preview">{{ email.body }}</div>
+
+                    <div class="tags" id="tags-{{ email.id }}">
+                        <!-- Tags will be populated after analysis -->
+                        <span class="tag tag-priority-low"
+                            style="background-color: #e2e8f0; color: #64748b;">Analyzing...</span>
+                    </div>
+
+                    <!-- Hidden full content for modal -->
+                    <div id="full-content-{{ email.id }}" style="display:none;">
+                        {{ email.full_body }}
+                    </div>
+                    <input type="hidden" id="raw-body-{{ email.id }}" value="{{ email.full_body }}">
+                </div>
+                {% endfor %}
                 {% else %}
-                    <div style="text-align:center; padding:3rem; color:#94a3b8;">
-                        <p>No emails found.</p>
-                    </div>
+                <div style="text-align:center; padding:3rem; color:#94a3b8;">
+                    <p>No emails found.</p>
+                </div>
                 {% endif %}
             </div>
         </main>
@@ -364,13 +452,13 @@
                     <div class="ai-label">✨ Gemini Analysis</div>
                     <div id="modal-summary">Loading summary...</div>
                 </div>
-                
+
                 <h2 id="modal-subject" style="margin-bottom:0.5rem; color:#1e293b;"></h2>
                 <div style="margin-bottom:2rem; color:#64748b; font-size:0.9rem;">
-                    From: <span id="modal-sender" style="color:#334155; font-weight:600;"></span> 
+                    보낸 사람: <span id="modal-sender" style="color:#334155; font-weight:600;"></span>
                     &bull; <span id="modal-date"></span>
                 </div>
-                
+
                 <div id="modal-body" style="line-height:1.6; color:#334155; white-space: pre-wrap;"></div>
             </div>
         </div>
@@ -388,7 +476,7 @@
             document.getElementById('modal-sender').innerText = sender;
             document.getElementById('modal-date').innerText = date;
             document.getElementById('modal-body').innerText = body;
-            
+
             document.getElementById('emailModal').classList.add('active');
 
             // Trigger analysis if not already done (for demonstration, we do it on click)
@@ -402,28 +490,48 @@
         async function analyzeEmail(id, content) {
             const summaryEl = document.getElementById('modal-summary');
             const tagsEl = document.getElementById(`tags-${id}`);
-            
+
             summaryEl.innerText = "Analyzing with Gemini...";
-            
+
             try {
                 const response = await fetch('/api/analyze', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ content: content })
                 });
-                
+
                 const data = await response.json();
-                
+
                 if (data.error) {
                     summaryEl.innerText = "Analysis failed: " + data.error;
                 } else {
                     summaryEl.innerText = data.summary;
-                    
+
                     // Update list tags
                     tagsEl.innerHTML = `
                         <span class="tag tag-priority-${data.priority.toLowerCase()}">${data.priority}</span>
                         <span class="tag tag-category">${data.category}</span>
                     `;
+
+                    // Render Todo List
+                    if (data.todo_list && data.todo_list.length > 0) {
+                        let todoHtml = '<div class="todo-box"><div class="ai-label" style="color:#2c3e50;">✅ Todo List</div>';
+                        data.todo_list.forEach(todo => {
+                            todoHtml += `
+                                <div class="todo-item">
+                                    <input type="checkbox" class="todo-checkbox">
+                                    <span>${todo}</span>
+                                </div>
+                            `;
+                        });
+                        todoHtml += '</div>';
+                        // Append to summary box or insert after
+                        const summaryContainer = document.querySelector('.ai-summary-box');
+                        // Create a temporary container to append
+                        const tempDiv = document.createElement('div');
+                        tempDiv.innerHTML = todoHtml;
+                        summaryContainer.appendChild(tempDiv.firstChild);
+                    }
                 }
             } catch (e) {
                 console.error(e);
@@ -432,4 +540,5 @@
         }
     </script>
 </body>
+
 </html>

@@ -44,18 +44,12 @@ def dashboard():
             return redirect(url_for('login_page'))
 
     # 검색어 처리
-    search_query = request.args.get('search', 'ALL')
-    if request.args.get('search'):
-        # Simple keyword search on Subject
-        # IMAP search criteria is complex, simplistic approach:
-        # SEARCH SUBJECT "keyword"
-        keyword = request.args.get('search')
-        search_criteria = f'(SUBJECT "{keyword}")'
-    else:
-        search_criteria = "ALL"
+    search_keyword = request.args.get('search', '')
+    start_date = request.args.get('start_date', '')
+    end_date = request.args.get('end_date', '')
 
     try:
-        emails = email_utils.fetch_emails(mail, limit=15, search_criteria=search_criteria)
+        emails = email_utils.fetch_emails(mail, limit=15, keyword=search_keyword, start_date=start_date, end_date=end_date)
     except Exception as e:
         flash(f"이메일 가져오기 실패: {e}")
         emails = []

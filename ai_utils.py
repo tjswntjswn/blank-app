@@ -17,12 +17,14 @@ def analyze_email(email_content, model_name="models/gemma-3-4b-it"):
         1. summary: 핵심 내용 1~2문장 요약 (한국어)
         2. priority: 중요도 (High, Medium, Low 중 하나)
         3. category: 분류 (업무, 개인, 뉴스레터, 쇼핑, 금융 중 하나)
-        
+        4. todo_list: 이메일 내용 중 실행해야 할 작업 목록 (없으면 빈 리스트 [])
+
         응답은 반드시 아래 JSON 형식만 출력해:
         {{
             "summary": "...",
             "priority": "...",
-            "category": "..."
+            "category": "...",
+            "todo_list": ["할 일 1", "할 일 2"]
         }}
         
         이메일 내용:
@@ -45,5 +47,6 @@ def analyze_email(email_content, model_name="models/gemma-3-4b-it"):
         return {
             "summary": "Analysis failed.",
             "priority": "Unknown",
-            "category": "Uncategorized"
+            "category": "Uncategorized",
+            "todo_list": []
         }

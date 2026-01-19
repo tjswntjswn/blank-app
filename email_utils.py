@@ -37,15 +37,63 @@ def get_email_body(msg):
             pass
     return body
 
-def fetch_emails(mail, folder="INBOX", limit=10, search_criteria="ALL"):
+from email.utils import parsedate_to_datetime
+import locale
+
+def format_date_korean(date_str):
+    try:
+        dt = parsedate_to_datetime(date_str)
+        # Weekday translation
+        weekdays = ["월", "화", "수", "목", "금", "토", "일"]
+        weekday = weekdays[dt.weekday()]
+        return f"{dt.year}년 {dt.month:02d}월 {dt.day:02d}일 ({weekday}) {dt.hour:02d}:{dt.minute:02d}:{dt.second:02d}"
+    except Exception as e:
+        return date_str
+
+def convert_to_imap_date(date_str):
     """
-    Fetches the latest emails from the specified folder.
+    Convert YYYY-MM-DD to DD-Mon-YYYY (IMAP format)
+    """
+    try:
+        dt = datetime.datetime.strptime(date_str, "%Y-%m-%d")
+        return dt.strftime("%d-%b-%Y")
+    except:
+        return None
+
+def fetch_emails(mail, folder="INBOX", limit=10, keyword=None, start_date=None, end_date=None):
+    """
+    Fetches emails with optional keyword and date range filtering.
     """
     emails_list = []
     try:
         mail.select(folder)
+        
+        # Build Search Criteria
+        criteria = []
+        if keyword:
+            # SEARCH SUBJECT "keyword"
+            # Note: partial matches might depend on server implementation often need wildcards or charset
+            criteria.append(f'(SUBJECT "{keyword}")')
+        
+        if start_date:
+            imap_date = convert_to_imap_date(start_date)
+            if imap_date:
+                criteria.append(f'(SINCE "{imap_date}")')
+        
+        if end_date:
+            imap_date = convert_to_imap_date(end_date)
+            if imap_date:
+                criteria.append(f'(BEFORE "{imap_date}")')
+        
+        search_query = " ".join(criteria) if criteria else "ALL"
+        
         # Search for emails
-        status, messages = mail.search(None, search_criteria)
+        # Use charset UTF-8 for better compatibility with non-ascii keywords
+        if keyword:
+             status, messages = mail.search("UTF-8", search_query)
+        else:
+             status, messages = mail.search(None, search_query)
+
         if status != "OK":
             return []
 
@@ -69,8 +117,9 @@ def fetch_emails(mail, folder="INBOX", limit=10, search_criteria="ALL"):
                         # Decode Sender
                         sender = msg.get("From")
                         
-                        # Get Date
-                        date_str = msg.get("Date")
+                        # Get Date and Format
+                        raw_date = msg.get("Date")
+                        formatted_date = format_date_korean(raw_date)
 
                         # Get Body
                         body = get_email_body(msg)
@@ -79,7 +128,7 @@ def fetch_emails(mail, folder="INBOX", limit=10, search_criteria="ALL"):
                             "id": e_id.decode(),
                             "subject": subject,
                             "sender": sender,
-                            "date": date_str,
+                            "date": formatted_date,
                             "body": body[:500] + "..." if len(body) > 500 else body, # Truncate for preview
                             "full_body": body
                         })
