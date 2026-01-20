@@ -97,7 +97,48 @@
             gap: 1rem;
             flex: 1;
             max-width: 800px;
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 1rem;
+            width: 100%;
+            align-items: stretch;
+            /* Ensure equal height */
+        }
+
+        .search-btn {
+            background: var(--primary-orange);
+            color: var(--text-black);
+            border: 1px solid var(--border-color);
+            padding: 0 1.5rem;
+            /* Let stretch handle height, or use identical padding */
+            border-radius: 0;
+            cursor: pointer;
+            font-weight: bold;
+            white-space: nowrap;
+            display: flex;
+            /* Helps with centering text if stretched */
             align-items: center;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .top-bar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1rem;
+            }
+
+            .search-area {
+                max-width: 100%;
+            }
+
+            .logout-btn {
+                align-self: flex-end;
+            }
         }
 
         .search-input {
@@ -329,16 +370,20 @@
             </div>
 
             <nav class="nav-links">
-                <a href="#" class="nav-item active">
+                <a href="{{ url_for('dashboard', folder='INBOX') }}"
+                    class="nav-item {% if not request.args.get('folder') or request.args.get('folder') == 'INBOX' %}active{% endif %}">
                     받은 편지함
                 </a>
-                <a href="#" class="nav-item">
+                <a href="{{ url_for('dashboard', folder='Sent Items') }}"
+                    class="nav-item {% if request.args.get('folder') == 'Sent Items' %}active{% endif %}">
                     보낸 편지함
                 </a>
-                <a href="#" class="nav-item">
+                <a href="{{ url_for('dashboard', folder='Drafts') }}"
+                    class="nav-item {% if request.args.get('folder') == 'Drafts' %}active{% endif %}">
                     임시 보관함
                 </a>
-                <a href="#" class="nav-item">
+                <a href="{{ url_for('dashboard', folder='Deleted Items') }}"
+                    class="nav-item {% if request.args.get('folder') == 'Deleted Items' %}active{% endif %}">
                     휴지통
                 </a>
 
@@ -346,17 +391,17 @@
                     style="margin-top: 1.5rem; margin-bottom: 0.5rem; font-size: 0.8rem; font-weight: 700; color: var(--text-gray); text-transform: uppercase;">
                     우선순위 (Priority)
                 </div>
-                <a href="#" class="nav-item">
+                <a href="{{ url_for('dashboard', priority='High') }}" class="nav-item">
                     <span
                         style="width:10px; height:10px; background:#ef9a9a; border-radius:50%; display:inline-block;"></span>
                     High
                 </a>
-                <a href="#" class="nav-item">
+                <a href="{{ url_for('dashboard', priority='Medium') }}" class="nav-item">
                     <span
                         style="width:10px; height:10px; background:#ffcc80; border-radius:50%; display:inline-block;"></span>
                     Medium
                 </a>
-                <a href="#" class="nav-item">
+                <a href="{{ url_for('dashboard', priority='Low') }}" class="nav-item">
                     <span
                         style="width:10px; height:10px; background:#e0e0e0; border-radius:50%; display:inline-block;"></span>
                     Low
@@ -382,23 +427,22 @@
             <!-- Top Bar -->
             <div class="top-bar">
                 <form class="search-area" method="GET" action="{{ url_for('dashboard') }}">
-                    <div style="display:flex; flex-direction:column; gap:0.5rem; width:100%;">
-                        <div style="display:flex; gap:0.5rem; width:100%;">
-                            <input type="text" name="search" class="search-input" placeholder="키워드 검색..."
-                                value="{{ request.args.get('search', '') }}">
-                            <button type="submit"
-                                style="background:var(--primary-orange); color:var(--text-black); border:1px solid var(--border-color); padding:0 1.5rem; border-radius:0; cursor:pointer; font-weight:bold; white-space:nowrap;">검색</button>
-                        </div>
-                        <div style="display:flex; gap:0.5rem; align-items:center;">
-                            <input type="date" name="start_date" class="search-input" style="padding:0.4rem;"
-                                value="{{ request.args.get('start_date', '') }}">
-                            <span style="font-weight:bold;">~</span>
-                            <input type="date" name="end_date" class="search-input" style="padding:0.4rem;"
-                                value="{{ request.args.get('end_date', '') }}">
-                        </div>
+                    <div class="search-row">
+                        <input type="text" name="search" class="search-input" placeholder="키워드 검색..."
+                            value="{{ request.args.get('search', '') }}">
+                        <button type="submit" class="search-btn">검색</button>
+                    </div>
+                    <div class="search-row">
+                        <input type="date" name="start_date" class="search-input" style="padding:0.4rem; flex:1;"
+                            value="{{ request.args.get('start_date', '') }}">
+                        <span style="font-weight:bold;">~</span>
+                        <input type="date" name="end_date" class="search-input" style="padding:0.4rem; flex:1;"
+                            value="{{ request.args.get('end_date', '') }}">
                     </div>
                 </form>
-                <a href="{{ url_for('login_page') }}" class="logout-btn">로그아웃</a>
+                <div style="flex:1; display:flex; justify-content:flex-end;">
+                    <a href="{{ url_for('logout') }}" class="logout-btn">로그아웃</a>
+                </div>
             </div>
 
             <!-- Email List -->
@@ -406,6 +450,10 @@
                 <h2 class="section-title">
                     {% if request.args.get('search') %}
                     "{{ request.args.get('search') }}" 검색 결과
+                    {% elif request.args.get('folder') %}
+                    {{ request.args.get('folder') }}
+                    {% elif request.args.get('priority') %}
+                    우선순위: {{ request.args.get('priority') }}
                     {% else %}
                     최근 이메일
                     {% endif %}
@@ -497,7 +545,16 @@
                 const response = await fetch('/api/analyze', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ content: content })
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        content: content,
+                        email_id: id,
+                        meta: {
+                            subject: document.querySelector(`.email-card[onclick="openEmailDetail('${id}')"] .email-subject`).innerText,
+                            sender: document.querySelector(`.email-card[onclick="openEmailDetail('${id}')"] .sender-name`).innerText,
+                            date: document.querySelector(`.email-card[onclick="openEmailDetail('${id}')"] .email-date`).innerText
+                        }
+                    })
                 });
 
                 const data = await response.json();
@@ -536,6 +593,25 @@
             } catch (e) {
                 console.error(e);
                 summaryEl.innerText = "Error analyzing email.";
+            }
+        }
+
+
+        // Automatic Logout Timer
+        let idleTime = 0;
+        // Increment idle time counter every minute (60000ms)
+        const idleInterval = setInterval(timerIncrement, 60000);
+
+        // Reset idle time on mouse movement or keypress
+        document.onmousemove = function (e) { idleTime = 0; };
+        document.onkeypress = function (e) { idleTime = 0; };
+        document.onclick = function (e) { idleTime = 0; };
+
+        function timerIncrement() {
+            idleTime = idleTime + 1;
+            // 60 minutes
+            if (idleTime >= 60) {
+                window.location.href = "{{ url_for('logout') }}";
             }
         }
     </script>

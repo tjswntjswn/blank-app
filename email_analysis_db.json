@@ -1,0 +1,14 @@
+{
+    "723": {
+        "summary": "Google Play의 맞춤설정과 활동 기록 관리 설정이 업데이트되었습니다. 이전에는 Google 계정의 WAA 설정으로 관리되었으나, 이제 Google Play에서 직접 관리할 수 있으며, WAA 사용 여부에 따라 Play 설정도 함께 변경됩니다.",
+        "priority": "Medium",
+        "category": "업무",
+        "todo_list": [
+            "Google Play 개인 정보 보호 설정 확인 및 변경 (https://myactivity.google.com/product/google_play/personalization)",
+            "필요시 Google Play 고객센터 방문 (https://support.google.com/googleplay)"
+        ],
+        "subject": "Google Play의 개인 정보 보호 설정 작동 방식 관련 업데이트",
+        "sender": "Google Play <googleplay-noreply@google.com>",
+        "date": "2026년 01월 14일 (수) 21:00:52"
+    }
+}
